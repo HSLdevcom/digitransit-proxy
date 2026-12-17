@@ -30,18 +30,33 @@ CONTAINER_ID=$(docker run -d -p 9000:8080 $ADDHOSTS -e VILKKU_BASIC_AUTH="\"test
   -e MOBILITY_API_KEY="\"test\"" -e CDN_BASE_URL="test" -e FRENDS_API_KEY="test" \
   hsldevcom/digitransit-proxy:integrationtest)
 
-curl -v http://127.0.0.1:9000
-
-
 echo started proxy-container "$CONTAINER_ID"
 echo starting echo server...
 node test_server.js &
 PID=$!
 
-sleep 10
+echo waiting for proxy to become ready...
+READY=0
+for _ in $(seq 1 60); do
+  if curl -s -o /dev/null http://127.0.0.1:9000; then
+    READY=1
+    break
+  fi
+  if [ "$(docker inspect -f '{{.State.Running}}' "$CONTAINER_ID" 2>/dev/null)" != "true" ]; then
+    echo proxy-container exited unexpectedly
+    break
+  fi
+  sleep 1
+done
 
-mocha
-STATUS=$?
+if [ "$READY" = "1" ]; then
+  ./node_modules/.bin/mocha
+  STATUS=$?
+else
+  echo proxy did not become ready, container logs:
+  docker logs "$CONTAINER_ID"
+  STATUS=1
+fi
 
 echo stopping proxy-container "$CONTAINER_ID"
 docker stop "$CONTAINER_ID"

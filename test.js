@@ -247,19 +247,7 @@ describe('hsl ui', function() {
 });
 
 describe('matka ui', function() {
-  testRedirect('www.opas.matka.fi','/kissa','http://opas.matka.fi/kissa');
-  testRedirect('opas.matka.fi','/kissa','https://opas.matka.fi/kissa');
-
-  testProxying('opas.matka.fi','/','digitransit-ui-matka-v3:8080', true);
-
-  testCaching('opas.matka.fi','/sw.js', true);
-
-  it('https should not redirect', function(done) {
-    httpsGet('opas.matka.fi','/kissa').end((err,res)=>{
-      expect(err).to.be.null;
-      done();
-    });
-  });
+  testRedirect('opas.matka.fi','/kissa','https://matka.fintraffic.fi/kissa');
 });
 
 describe('fintraffic ui', function() {
