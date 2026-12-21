@@ -196,6 +196,8 @@ describe('api.digitransit.fi', function() {
   testRewrite('api.digitransit.fi', '/map/v3/hsl-map-fi-sv/12/2331/1186.png', tileserver, '/styles/hsl-map-fi-sv/512/12/2331/1186.png', rasterCache);
   testRewrite('api.digitransit.fi', '/map/v3/hsl-map-256/12/2331/1186.png', tileserver, '/styles/hsl-map/256/12/2331/1186.png', rasterCache);
   testRewrite('api.digitransit.fi', '/map/v3/hsl-map-sv-256/12/2331/1186.png', tileserver, '/styles/hsl-map-sv/256/12/2331/1186.png', rasterCache);
+  testRewrite('api.digitransit.fi', '/map/v3/hsl-map-greyscale/12/2331/1186.png', tileserver, '/styles/hsl-map-grayscale/512/12/2331/1186.png', rasterCache);
+  testRewrite('api.digitransit.fi', '/map/v3/hsl-map-greyscale-256/12/2331/1186.png', tileserver, '/styles/hsl-map-grayscale/256/12/2331/1186.png', rasterCache);
   testRewrite('api.digitransit.fi', '/map/v3/hsl-vector-map/12/2331/1186.pbf', tileserver, '/data/openmaptiles/12/2331/1186.pbf', 'public,max-age=43200');
   testRewrite('api.digitransit.fi', '/map/v3/hsl-vector-map/index.json', 'api.digitransit.fi', '/data/openmaptiles.json', 'no-store');
   it('hsl-vector-map TileJSON should point to CDN tiles with subscription key', function(done) {
